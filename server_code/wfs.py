@@ -48,7 +48,9 @@ def init():
 
 @anvil.server.callable
 def standings(colname, asc):
-  return app_tables.teams.search(tables.order_by(colname,ascending=asc))
+  rows = app_tables.teams.search(tables.order_by(colname, ascending=asc))
+  return [{k: v for k, v in dict(r).items() if k not in ('Owner', 'Paid')}
+          for r in rows]
 
 @anvil.server.callable
 def players(colname, asc):

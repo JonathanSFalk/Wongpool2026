@@ -30,10 +30,6 @@ def get_team_abbrev(code):
   return app_tables.mlbteams.get(teamid=code)['teamcode']
 
 @anvil.server.callable
-def get_my_secret(key):
-  return anvil.secrets.get_secret(key)
-
-@anvil.server.callable
 def write_to_homers(data):  
         result = app_tables.homers.get(q.all_of(plahman=data['plahman'],gameid=data['gameid']))
         fn = app_tables.players.get(plahman=data['plahman'])['fullname']
@@ -50,7 +46,9 @@ def write_to_homers(data):
             
 @anvil.server.callable
 def get_http(url):
-  return anvil.http.request(url,json=True)
+  if not url.startswith('https://statsapi.mlb.com/'):
+      raise ValueError("Not allowed")
+  return anvil.http.request(url, json=True)
 
 def get_all_homers(date):
     result = player_list()

@@ -10,7 +10,7 @@ import bcrypt
 import json
 
 
-@anvil.server.callable
+#@anvil.server.callable
 def teamlist():
   z = app_tables.teams.search()
   rtn = []
@@ -47,7 +47,7 @@ def update_team(teamname,delete_switch,*newname):
      result = app_tables.teams.get(Teamname=teamname)
      result['Teamname'] = newname[0]
 
-@anvil.server.callable
+#@anvil.server.callable
 def my_teams(owner):
   return app_tables.teams.search(Owner=owner)
 
