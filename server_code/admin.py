@@ -65,7 +65,6 @@ def hash_password(password, salt):
 
  
 
-@anvil.server.callable
 def fill_in_players():
   tofill = app_tables.players.search(plahman=None)
   for j in tofill:
@@ -79,7 +78,7 @@ def fill_in_players():
     j['teams'] = None
   return
 
-@anvil.server.callable
+
 def make_teams():
   allteams = app_tables.teams.search()
   for t in allteams:

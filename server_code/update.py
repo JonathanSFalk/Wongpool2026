@@ -29,7 +29,7 @@ def lupdate():
 def get_team_abbrev(code):
   return app_tables.mlbteams.get(teamid=code)['teamcode']
 
-@anvil.server.callable
+
 def write_to_homers(data):  
         result = app_tables.homers.get(q.all_of(plahman=data['plahman'],gameid=data['gameid']))
         fn = app_tables.players.get(plahman=data['plahman'])['fullname']
@@ -175,7 +175,7 @@ def nocrash():
   
 
   
-@anvil.server.callable
+
 def update_phmdat(homer, change):
   '''Adds player-game to phmdat table'''
   print(homer['date'],homer['plahman'],homer['gameid'])
@@ -243,8 +243,7 @@ def check(p):
     c['August'] = h[4]
     c['September'] = h[5]
     c['Total'] = sum(h[0:6])  
-      
-@anvil.server.callable
+
 @anvil.tables.in_transaction(relaxed=True)
 def check_a_team(t):
 #    print(t['Teamname'])
@@ -273,7 +272,7 @@ def get_homer(player,game):
 def fn(player):
   return app_tables.players.get(plahman=player)['fullname']
 
-@anvil.server.callable
+
 def start_update():
   task = anvil.server.launch_background_task('update')
   therow = app_tables.update.get(Counter='Only')
