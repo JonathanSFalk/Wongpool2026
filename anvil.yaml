@@ -254,10 +254,7 @@ scheduled_tasks:
     at: {hour: 10, minute: 0}
     every: day
     n: 1
-secrets:
-  sendgrid:
-    type: secret
-    value: {? '' : N2IJqSUF41vVDcp41++6UAssKzqeciaXl/amBaoUUYXx+g7GnAQvRpwwQAxTyHHd3R+h7Vvp1YSRFMy0gGMJ71aGcpNWLUJGWPjt447MlkFQHSL3cP4/3LINscUGLetzEOpRGf7mPWOGviqyC/YPtPpAq72Szdq4eVk32YwTaMglaYCExlMSewda/jCwNoKNcM8dxcYUwUnn6V1BJDOE1nQ2+gg=}
+secrets: {}
 services:
 - client_config: {enable_v2: true}
   server_config: {}
