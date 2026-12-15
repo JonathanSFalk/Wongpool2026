@@ -39,7 +39,7 @@ def create_pdf(teamrows):
 def name_check(name):
   return app_tables.teams.get(Teamname=name) is None
 
-@anvil.server.callable
+#@anvil.server.callable
 def update_team(teamname,delete_switch,*newname):
   if delete_switch:
      result = app_tables.teams.get(Teamname=teamname).delete()

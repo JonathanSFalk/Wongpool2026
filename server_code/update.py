@@ -206,7 +206,7 @@ def update_phmdat(homer, change):
   theplayer['Total'] += homer['homers'] + change
   return 
 
-@anvil.server.callable
+#@anvil.server.callable
 def check(p):
   '''Assumes the homer list is correct and checks phmdat tables'''
 #  print(p['plahman'])
@@ -258,7 +258,7 @@ def check_a_team(t):
 def player_list():
   return app_tables.players.search(tables.order_by("pnum"))
 
-@anvil.server.callable
+#@anvil.server.callable
 def team_list():
   return app_tables.teams.search()
 
@@ -272,8 +272,10 @@ def get_homer(player,game):
 def fn(player):
   return app_tables.players.get(plahman=player)['fullname']
 
-
+@anvil.server.callable
 def start_update():
+  if anvil.server.context.client.type != "uplink":
+      raise PermissionError("Not allowed")
   task = anvil.server.launch_background_task('update')
   therow = app_tables.update.get(Counter='Only')
   therow['Id'] = task.get_id()

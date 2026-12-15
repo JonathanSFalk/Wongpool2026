@@ -184,7 +184,7 @@ def get_pdict():
   _,pnums,_,_ = pdict()
   return pnums
 
-@anvil.server.callable
+#@anvil.server.callable
 def save_team(owner,name,team):
   tnums = [r['Teamnum'] for r in app_tables.teams.search()]
   tnums.sort()
